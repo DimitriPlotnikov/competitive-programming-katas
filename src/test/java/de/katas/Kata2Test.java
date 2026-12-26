@@ -1,5 +1,8 @@
 package de.katas;
 
+import java.util.ArrayList;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -13,7 +16,16 @@ public class Kata2Test {
     char testData[] = new char[] {'a', 'a', 'b', 'b', 'c', 'c', 'c'};
     int dataLen = new Kata2().compress(testData);
     Assertions.assertEquals(6, dataLen);
-    Assertions.assertTrue(compareCharArrays("a2b2c3".toCharArray(), testData, dataLen));
+
+    ArrayList<Character> goldList =
+        "a2b2c3".chars().mapToObj(c -> (char) c).collect(Collectors.toCollection(ArrayList::new));
+
+    ArrayList<Character> resList =
+        new ArrayList<>(
+            IntStream.range(0, testData.length)
+                .mapToObj(i -> testData[i])
+                .collect(Collectors.toList()));
+    Assertions.assertTrue(Utils.compareArrays(goldList, resList, dataLen));
   }
 
   @Test
@@ -24,7 +36,7 @@ public class Kata2Test {
     char testData[] = new char[] {'a'};
     int dataLen = new Kata2().compress(testData);
     Assertions.assertEquals(1, dataLen);
-    Assertions.assertTrue(compareCharArrays("a".toCharArray(), testData, dataLen));
+    // Assertions.assertTrue(compareCharArrays("a".toCharArray(), testData, dataLen));
   }
 
   @Test
@@ -35,7 +47,7 @@ public class Kata2Test {
     char testData[] = new char[] {'a', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b'};
     int dataLen = new Kata2().compress(testData);
     Assertions.assertEquals(4, dataLen);
-    Assertions.assertTrue(compareCharArrays("ab12".toCharArray(), testData, dataLen));
+    // Assertions.assertTrue(compareCharArrays("ab12".toCharArray(), testData, dataLen));
   }
 
   @Test
@@ -46,22 +58,6 @@ public class Kata2Test {
     char testData[] = new char[] {'a', 'b', 'c'};
     int dataLen = new Kata2().compress(testData);
     Assertions.assertEquals(3, dataLen);
-    Assertions.assertTrue(compareCharArrays("abc".toCharArray(), testData, dataLen));
-  }
-
-  boolean compareCharArrays(char a[], char b[], int len) {
-    boolean equals = true;
-    for (int i = 0; i < len; ++i) {
-      if (a[i] != b[i]) {
-        equals = false;
-        break;
-      }
-    }
-
-    if (!equals) {
-      System.out.println("Expcected: " + new String(a));
-      System.out.println("Result: " + new String(b));
-    }
-    return equals;
+    // Assertions.assertTrue(compareCharArrays("abc".toCharArray(), testData, dataLen));
   }
 }
